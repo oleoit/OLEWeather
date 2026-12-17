@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="th">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +13,7 @@
   <script defer src="assets/thai-cities.js"></script>
   <script defer src="script.js"></script>
 </head>
+
 <body>
   <header class="topbar">
     <div class="wrap toolbar">
@@ -37,7 +39,8 @@
   <main class="wrap">
     <div id="status" role="status"></div>
     <section class="hero" aria-labelledby="city-name">
-      <button id="refresh" title="อัปเดตข้อมูล" aria-label="อัปเดตข้อมูล"><i data-icon="refresh"></i><span id="updated"></span></button>
+      <button id="refresh" title="อัปเดตข้อมูล" aria-label="อัปเดตข้อมูล"><i data-icon="refresh"></i><span
+          id="updated"></span></button>
       <h2><i data-icon="pin"></i><span id="city-name">กรุงเทพมหานคร</span></h2>
       <p id="date-text"></p>
       <div class="conditions">
@@ -49,9 +52,18 @@
         </div>
       </div>
       <dl class="stats">
-        <div><dt><i data-icon="rain"></i>โอกาสฝนตก</dt><dd id="rain-chance">–</dd></div>
-        <div><dt><i data-icon="humidity"></i>ความชื้น</dt><dd id="humidity">–</dd></div>
-        <div><dt><i data-icon="wind"></i>ความเร็วลม</dt><dd><span id="wind-speed">–</span> <small>กม./ชม.</small></dd></div>
+        <div>
+          <dt><i data-icon="rain"></i>โอกาสฝนตก</dt>
+          <dd id="rain-chance">–</dd>
+        </div>
+        <div>
+          <dt><i data-icon="humidity"></i>ความชื้น</dt>
+          <dd id="humidity">–</dd>
+        </div>
+        <div>
+          <dt><i data-icon="wind"></i>ความเร็วลม</dt>
+          <dd><span id="wind-speed">–</span> <small>กม./ชม.</small></dd>
+        </div>
       </dl>
     </section>
     <div class="forecasts">
@@ -60,7 +72,8 @@
           <h2><i data-icon="clock"></i>พยากรณ์รายชั่วโมง</h2>
           <div class="toggle" role="group" aria-label="เลือกข้อมูลรายชั่วโมง" id="metrics">
             <button data-metric="temperature_2m" aria-pressed="true"><i data-icon="thermometer"></i>อุณหภูมิ</button>
-            <button data-metric="precipitation_probability" aria-pressed="false"><i data-icon="drop"></i>โอกาสฝน</button>
+            <button data-metric="precipitation_probability" aria-pressed="false"><i
+                data-icon="drop"></i>โอกาสฝน</button>
             <button data-metric="wind_speed_10m" aria-pressed="false"><i data-icon="wind"></i>ลม</button>
           </div>
         </div>
@@ -81,11 +94,15 @@
         <h2><i data-icon="map"></i>แผนที่</h2>
         <a id="map-link" target="_blank" rel="noopener noreferrer">เปิดแผนที่ <i data-icon="external"></i></a>
       </div>
-      <iframe id="map" loading="lazy" title="แผนที่แสดงตำแหน่ง" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe id="map" loading="lazy" title="แผนที่แสดงตำแหน่ง"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </section>
   </main>
-  <footer class="wrap"><span>ข้อมูลจาก <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://www.geonames.org/">GeoNames</a></span>
-    <span>Developed by <strong>Yutthana Pumamob</strong> · <a href="https://olelab.work" target="_blank" rel="noopener noreferrer">OleLab Studio</a></span>
+  <footer class="wrap"><span>ข้อมูลจาก <a href="https://open-meteo.com/">Open-Meteo</a> · <a
+        href="https://www.geonames.org/">GeoNames</a></span>
+    <span>Developed by <strong>Yutthana Pumamob</strong> · <a href="https://olelab.work" target="_blank"
+        rel="noopener noreferrer">OleLab Studio</a></span>
   </footer>
 </body>
+
 </html>
