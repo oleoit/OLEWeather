@@ -1,75 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OLE Weather</title>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/869/869869.png">
-    
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8fd">
+  <title>OLE Weather | พยากรณ์อากาศ</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="icons.js"></script>
+  <script defer src="assets/bangkok.js"></script>
+  <script defer src="assets/thai-cities.js"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
-
-    <div class="weather-card">
-        <div class="app-header">
-            <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" alt="Logo" class="main-logo">
-            <h1>OLE Weather</h1>
+  <header class="topbar">
+    <div class="wrap toolbar">
+      <h1><img src="assets/logo.svg" alt="" width="48" height="44">OLE <span>Weather</span></h1>
+      <form id="search" role="search">
+        <button aria-label="ค้นหา" title="ค้นหา"><i data-icon="search"></i></button>
+        <input type="search" id="search-input" role="combobox" aria-label="ชื่อเมืองหรือจังหวัด"
+          aria-autocomplete="list" aria-expanded="false" aria-controls="city-options"
+          placeholder="ค้นหาเมืองหรือจังหวัด..." autocomplete="off" maxlength="100" required>
+        <ul id="city-options" role="listbox" aria-label="เมืองที่แนะนำ" hidden></ul>
+      </form>
+      <div class="actions">
+        <button id="gps" aria-label="ตำแหน่งของฉัน" title="ตำแหน่งของฉัน">
+          <i data-icon="locate"></i><span>ตำแหน่งของฉัน</span>
+        </button>
+        <div class="toggle" id="units" role="group" aria-label="หน่วยอุณหภูมิ">
+          <button data-unit="C" aria-pressed="true">°C</button>
+          <button data-unit="F" aria-pressed="false">°F</button>
         </div>
-
-        <div class="search-section">
-            <input type="text" id="search-input" placeholder="ค้นหาเมือง..." value="Bangkok">
-            <button id="search-btn" title="ค้นหา">🔍</button>
-            <button id="gps-btn" title="ตำแหน่งของฉัน">📍</button>
-        </div>
-
-        <div id="main-content" style="display: none;">
-            <div class="current-main">
-                <div class="temp-group">
-                    <img id="main-icon" class="weather-icon red-sun" src="" alt="icon">
-                    <span id="current-temp">--</span>
-                    <span class="unit">°C</span>
-                </div>
-                <div class="info-group">
-                    <h2 id="city-name">--</h2>
-                    <p id="date-text">--</p>
-                    <p id="description">--</p>
-                    <p id="feels-like" style="font-size: 14px; color: #70757a;"></p>
-                </div>
-            </div>
-
-            <div class="stats">
-                <div>โอกาสฝน: <span id="rain-chance">0</span>%</div>
-                <div>ความชื้น: <span id="humidity">0</span>%</div>
-                <div>ลม: <span id="wind-speed">0</span> กม./ชม.</div>
-            </div>
-
-            <div class="tabs">
-                <button class="tab-link active" onclick="changeTab(event, 'temp')">อุณหภูมิ</button>
-                <button class="tab-link" onclick="changeTab(event, 'rain')">โอกาสฝนตก</button>
-                <button class="tab-link" onclick="changeTab(event, 'wind')">ลม</button>
-            </div>
-
-            <div class="chart-box">
-                <canvas id="weatherChart"></canvas>
-            </div>
-
-            <div class="forecast-row" id="forecast-container"></div>
-
-            <div id="map"></div>
-        </div>
-        
-        <div id="loader">กำลังโหลดข้อมูล...</div>
-
-        <div class="footer-credit">
-            Developed by <strong>Yutthana Pumamob</strong>
-        </div>
+      </div>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="script.js"></script>
+  </header>
+  <main class="wrap">
+    <div id="status" role="status"></div>
+    <section class="hero" aria-labelledby="city-name">
+      <button id="refresh" title="อัปเดตข้อมูล" aria-label="อัปเดตข้อมูล"><i data-icon="refresh"></i><span id="updated"></span></button>
+      <h2><i data-icon="pin"></i><span id="city-name">กรุงเทพมหานคร</span></h2>
+      <p id="date-text"></p>
+      <div class="conditions">
+        <div id="main-icon" aria-hidden="true"></div>
+        <div class="reading"><span id="temp">–</span><span id="unit">°C</span></div>
+        <div class="summary">
+          <h3 id="description">กำลังโหลด...</h3>
+          <p>รู้สึกเหมือน <span id="feels-like">–</span></p>
+        </div>
+      </div>
+      <dl class="stats">
+        <div><dt><i data-icon="rain"></i>โอกาสฝนตก</dt><dd id="rain-chance">–</dd></div>
+        <div><dt><i data-icon="humidity"></i>ความชื้น</dt><dd id="humidity">–</dd></div>
+        <div><dt><i data-icon="wind"></i>ความเร็วลม</dt><dd><span id="wind-speed">–</span> <small>กม./ชม.</small></dd></div>
+      </dl>
+    </section>
+    <div class="forecasts">
+      <section class="card hourly">
+        <div class="card-head">
+          <h2><i data-icon="clock"></i>พยากรณ์รายชั่วโมง</h2>
+          <div class="toggle" role="group" aria-label="เลือกข้อมูลรายชั่วโมง" id="metrics">
+            <button data-metric="temperature_2m" aria-pressed="true"><i data-icon="thermometer"></i>อุณหภูมิ</button>
+            <button data-metric="precipitation_probability" aria-pressed="false"><i data-icon="drop"></i>โอกาสฝน</button>
+            <button data-metric="wind_speed_10m" aria-pressed="false"><i data-icon="wind"></i>ลม</button>
+          </div>
+        </div>
+        <div id="chart" aria-live="polite"></div>
+        <div class="hour-nav">
+          <button id="prev" disabled aria-label="ช่วงเวลาก่อนหน้า"><i data-icon="left"></i></button>
+          <span id="range"></span>
+          <button id="next" disabled aria-label="ช่วงเวลาถัดไป"><i data-icon="right"></i></button>
+        </div>
+      </section>
+      <section class="card weekly">
+        <h2><i data-icon="calendar"></i>พยากรณ์ 7 วัน</h2>
+        <div id="days"></div>
+      </section>
+    </div>
+    <section class="card map">
+      <div class="card-head">
+        <h2><i data-icon="map"></i>แผนที่</h2>
+        <a id="map-link" target="_blank" rel="noopener noreferrer">เปิดแผนที่ <i data-icon="external"></i></a>
+      </div>
+      <iframe id="map" loading="lazy" title="แผนที่แสดงตำแหน่ง" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
+  </main>
+  <footer class="wrap"><span>ข้อมูลจาก <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://www.geonames.org/">GeoNames</a></span>
+    <span>Developed by <strong>Yutthana Pumamob</strong></span>
+  </footer>
 </body>
 </html>
